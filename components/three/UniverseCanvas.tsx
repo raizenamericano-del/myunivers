@@ -38,6 +38,11 @@ const CAM: Record<ChapterId, { pos: [number, number, number]; lookY: number; dri
   starcatch: { pos: [0, 0.2, 9.6], lookY: 0 },
   bubbles: { pos: [0, 0.1, 9.2], lookY: 0 },
   reasons: { pos: [0, 0.25, 9.4], lookY: 0, drift: 0.08 },
+  memory: { pos: [0, 0.1, 9.3], lookY: 0 },
+  gift: { pos: [0, 0.1, 9.2], lookY: 0 },
+  kenangan: { pos: [0, 0.15, 9.5], lookY: 0, drift: 0.1 },
+  susun: { pos: [0, 0.1, 9.4], lookY: 0 },
+  coupon: { pos: [0, 0.1, 9.3], lookY: 0 },
   finale: { pos: [0, 0.2, 8.6], lookY: 0, drift: 0.22 }
 };
 
@@ -261,6 +266,8 @@ export function UniverseCanvas({
       {showNote ? <HeartRain count={quality.reduced ? 60 : 110} /> : null}
       {showRifky ? <HeartRain count={quality.reduced ? 40 : 70} /> : null}
       {chapter === 'reasons' ? <HeartRain count={quality.reduced ? 30 : 55} /> : null}
+      {chapter === 'kenangan' ? <HeartRain count={quality.reduced ? 30 : 60} /> : null}
+      {chapter === 'coupon' ? <HeartRain count={quality.reduced ? 26 : 48} /> : null}
 
       {quality.bloom && !quality.reduced ? (
         <EffectComposer multisampling={0} enableNormalPass={false}>

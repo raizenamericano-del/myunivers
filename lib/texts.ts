@@ -190,6 +190,79 @@ export const VOICE = {
   hint: 'tekan play untuk dengar'
 };
 
+export const MEMORY = {
+  title: 'Cari pasangannya',
+  subtitle: 'Dua belas kartu, enam pasangan. Kecil-kecil tapi bikin nagih ♡',
+  hint: 'buka dua kartu',
+  counter: 'pasangan',
+  cta: 'Lanjut ♡',
+  done: 'Semua pasangan ketemu. Kalau soal kita, aku sudah tahu pasangannya dari dulu.',
+  pairs: ['♡', '★', '🎀', '🌙', '🍰', '✿']
+};
+
+export const GIFTS = {
+  title: 'Kado kecil',
+  subtitle: 'Lima kotak, cuma satu yang isinya beneran. Yang lain isinya aku ngelantur ♡',
+  hint: 'buka satu-satu',
+  counter: 'kado',
+  cta: 'Lanjut ♡',
+  messages: [
+    'Eh, bukan ini. Isinya cuma kaos kaki. Tapi aku jadi inget kamu suka warna pastel.',
+    'Kosong. Tapi jujur, aku juga nggak tahu mau ngasih apa selain ini semua.',
+    'Ini kardus bekas. Maaf ya, aku bungkusnya buru-buru ♡',
+    'Isinya doa yang nggak sempat aku tulis. Semoga tetap sampai ke kamu.',
+    'Bukan ini juga. Tapi kamu tetap buka, kan? Makasih ya.'
+  ],
+  prizeTitle: 'Yang ini beneran ♡',
+  prize:
+    'Kadonya bukan barang. Kadonya: satu universe kecil yang bisa kamu buka kapan saja, setiap kali kamu butuh tempat pulang.'
+};
+
+export const KENANGAN = {
+  title: 'Hal-hal kecil',
+  subtitle: 'Bukan momen besar. Cuma hal-hal kecil yang diam-diam aku simpan.',
+  hint: 'ketuk fotonya untuk baca',
+  cta: 'Lanjut ♡',
+  items: [
+    { caption: 'cara kamu bilang "iya" kalau lagi males', tone: 'sunset' },
+    { caption: 'kalau kamu ketawa sampai nggak bisa lanjut ngomong', tone: 'dawn' },
+    { caption: 'kebiasaan kamu nelpon tanpa alasan jelas', tone: 'night' },
+    { caption: 'cara kamu nyemangatin orang tanpa sadar', tone: 'blossom' }
+  ]
+};
+
+export const SUSUN = {
+  title: 'Susun kalimatnya',
+  subtitle: 'Ketuk kata-katanya sesuai urutan. Pelan-pelan saja, nggak diburu waktu ♡',
+  hint: 'ketuk kata yang benar',
+  cta: 'Lanjut ♡',
+  wrong: 'hampir — coba kata yang lain ♡',
+  done: 'Nah. Itu memang yang mau aku bilang.',
+  sentences: [
+    { words: ['Terima', 'kasih', 'sudah', 'jadi', 'rumah', 'paling', 'nyaman.'], plain: 'Terima kasih sudah jadi rumah paling nyaman.' },
+    { words: ['Aku', 'milih', 'kamu,', 'dan', 'aku', 'masih', 'milih', 'kamu.'], plain: 'Aku milih kamu, dan aku masih milih kamu.' }
+  ]
+};
+
+export const COUPONS = {
+  title: 'Kupon sayang',
+  subtitle: 'Enam kupon. Bisa dipakai kapan saja, nggak ada tanggal kedaluwarsa ♡',
+  hint: 'ketuk untuk buka, lalu klaim',
+  claim: 'klaim',
+  claimed: 'sudah diklaim',
+  counter: 'kupon',
+  cta: 'Lanjut ♡',
+  done: 'Semua kupon diambil. Kalau habis, bilang saja — aku bikin yang baru.',
+  items: [
+    { title: 'Peluk 10 detik', note: 'dihitung pelan-pelan, nggak boleh kurang' },
+    { title: 'Aku dengar sampai selesai', note: 'tanpa motong, tanpa "tapi"' },
+    { title: 'Makanan favoritmu', note: 'pesan apa saja, aku yang bayar' },
+    { title: 'Satu hari tanpa ngambek', note: 'dari aku. kamu bebas ♡' },
+    { title: 'Film pilihanmu', note: 'walau aku ngantuk, aku tonton' },
+    { title: 'Satu panggilan jam 2 pagi', note: 'kapan pun, sisanya aku urus' }
+  ]
+};
+
 export const FINAL = {
   heartText: 'YOU ARE MY FAVORITE UNIVERSE.',
   lines: ['Happy Birthday, Sinta.', 'Thank you for existing.', 'Keep shining, little star. ♡'],

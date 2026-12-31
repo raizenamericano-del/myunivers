@@ -3,7 +3,7 @@
 Website ulang tahun sinematik & interaktif untuk **Sinta** (3 Januari 2007 — 20 tahun pada 3 Januari 2027).
 
 Bukan website ulang tahun biasa: pengunjung masuk lewat PIN, memecah **segel lilin**,
-lalu menelusuri 16 chapter
+lalu menelusuri 21 bagian
 seperti sebuah film animasi romantis — galaksi hidup, ribuan partikel yang benar-benar
 bermorph jadi hati, tulisan, dan tanggal, karakter chibi original, portal hati 3D,
 bintang jatuh, kue 20 lilin, dan finale yang menutup seluruh universe.
@@ -22,16 +22,21 @@ bintang jatuh, kue 20 lilin, dan finale yang menutup seluruh universe.
 | 06 | **Hati Sinta** | **Mini-game fisika**: 6 hati bisa ditarik & dilempar, kena gravitasi, memantul di dinding/lantai (bunyi `bounce`), lalu masuk ke hati besar di tengah → nada pentatonik naik + `catch` + sparkle 3D + combo. Jari yang digeser mengusik partikel hati raksasa dan memicu suara angin (`stir`) yang mengikuti kecepatan gerakan. 8 tangkapan membuka tombol lanjut. |
 | 07 | **Bintang** | **Mini-game tangkap bintang**: bintang jatuh dari atas, keranjang hati digeser dengan jari, tiap tangkapan naik satu nada (`catch`), bintang yang lewat terdengar `poof`. 12 bintang membuka tombol lanjut. |
 | 08 | **Bubble** | Bubble wrap 42 gelembung: pecah satu-satu dengan bunyi `cork` + nada yang makin naik; semua pecah = kilau `sparkleBig`. |
-| 09 | **Portal** | Portal hati dari ribuan partikel, glowing rings, camera zoom, light streak, cinematic transition. |
-| 10 | **Harapan** | Bintang jatuh melintas sambil membawa doa; tombol *MAKE A WISH ♡* memicu ledakan hati + kilau `twinkle`. |
-| 11 | **Ulang Tahun** | Kue 3D dengan 20 lilin menyala satu per satu (`pop` per lilin), lalu **tiup lilinnya**: mikrofon mendengarkan tiupan sungguhan (dengan tombol *tekan & tahan* sebagai fallback kalau mikrofon diblokir browser in-app). Chibi keluar dari balik kue, confetti, teks raksasa. |
-| 12 | **Untuk Sinta** | Chapter kata-kata: "Selamat ulang tahun, Sinta." Lima kalimat muncul berurutan (rustle → twinkle → fanfare), hujan hati partikel (HeartRain), beruang puffy pastel yang berganti jadi beruang pesta saat semua kalimat selesai, dan sentuhan di layar menabur hati yang mengapung + nada. |
-| 13 | **Dari Rifky** | Surat pribadi dari Rifky: diketik huruf demi huruf dengan **bunyi pena per karakter**, lima paragraf ucapan + permintaan maaf kecil, tanda tangan "— Rifky ♡" muncul di akhir, beruang puffy memeluk amplop. Ketuk untuk mempercepat. |
-| 14 | **Ikuti Nadanya** | **Mini-game ingatan nada**: 4 hati menyala bergantian (do–re–mi–sol), tiru urutannya, tiap ronde nambah satu nada; salah = ulang pelan-pelan. 4 ronde membuka tombol lanjut. |
-| 15 | **Alasan** | **Toples alasan**: 12 bintang kertas di dalam toples kaca, tiap bintang dibuka jadi satu alasan (`rustle` + `chime` + nada), lalu terbang jadi titik di dinding hati; judulnya muncul dengan efek *text scramble*. |
-| 16 | **Finale** | Semua elemen kembali: hati raksasa, planet, chibi, bintang, plus **kembang api** (bentuk hati/bintang/cincin) yang meluncur sendiri tiap ~2 detik dan bisa diketuk untuk meluncurkan sendiri; ditutup tombol **REPLAY OUR LITTLE UNIVERSE**. |
+| 09 | **Memori** | **Mini-game kartu**: 12 kartu (6 pasangan) dibalik dengan bunyi `flip`; pasangan benar = `match` + nada, salah = `poof`. |
+| 10 | **Kado** | **Mini-game kado**: 5 kotak, satu berisi hadiah sungguhan (posisinya diacak tiap kunjungan), empat lainnya celetukan lucu. Yang asli memicu `fanfare` + ducking. |
+| 11 | **Portal** | Portal hati dari ribuan partikel, glowing rings, camera zoom, light streak, cinematic transition. |
+| 12 | **Harapan** | Bintang jatuh melintas sambil membawa doa; tombol *MAKE A WISH ♡* memicu ledakan hati + kilau `twinkle`. |
+| 13 | **Ulang Tahun** | Kue 3D dengan 20 lilin menyala satu per satu (`pop` per lilin), lalu **tiup lilinnya**: mikrofon mendengarkan tiupan sungguhan (dengan tombol *tekan & tahan* sebagai fallback kalau mikrofon diblokir browser in-app). Chibi keluar dari balik kue, confetti, teks raksasa. |
+| 14 | **Untuk Sinta** | Chapter kata-kata: "Selamat ulang tahun, Sinta." Lima kalimat muncul berurutan (rustle → twinkle → fanfare), hujan hati partikel (HeartRain), beruang puffy pastel yang berganti jadi beruang pesta saat semua kalimat selesai, dan sentuhan di layar menabur hati yang mengapung + nada. |
+| 15 | **Kenangan** | Empat **polaroid yang "berkembang"** satu per satu (bunyi `shutter` per foto), ilustrasi chibi original, caption kecil di bawah foto; ketuk untuk membaca kutipannya. |
+| 16 | **Dari Rifky** | Surat pribadi dari Rifky: diketik huruf demi huruf dengan **bunyi pena per karakter**, lima paragraf ucapan + permintaan maaf kecil, tanda tangan "— Rifky ♡" muncul di akhir, beruang puffy memeluk amplop. Ketuk untuk mempercepat. |
+| 17 | **Susun** | **Mini-game menyusun kalimat**: kata-kata diacak, ketuk berurutan (kata kembar bebas dipilih), tiap kata benar berbunyi `pluck` + ketukan pena; dua kalimat. |
+| 18 | **Kupon** | **Kupon sayang**: enam kartu flip 3D, bisa "diklaim" dengan cap (`stamp`); semuanya diambil = `fanfare` + ducking. |
+| 19 | **Ikuti Nadanya** | **Mini-game ingatan nada**: 4 hati menyala bergantian (do–re–mi–sol), tiru urutannya, tiap ronde nambah satu nada; salah = ulang pelan-pelan. 4 ronde membuka tombol lanjut. |
+| 20 | **Alasan** | **Toples alasan**: 12 bintang kertas di dalam toples kaca, tiap bintang dibuka jadi satu alasan (`rustle` + `chime` + nada), lalu terbang jadi titik di dinding hati; judulnya muncul dengan efek *text scramble*. |
+| 21 | **Finale** | Semua elemen kembali: hati raksasa, planet, chibi, bintang, plus **kembang api** (bentuk hati/bintang/cincin) yang meluncur sendiri tiap ~2 detik dan bisa diketuk untuk meluncurkan sendiri; ditutup tombol **REPLAY OUR LITTLE UNIVERSE**. |
 
-Semua label "chapter" di layar sudah dihapus — navigasi hanya berupa titik progres kecil di kiri atas (♡ + 16 titik), supaya terasa seperti satu cerita, bukan presentasi.
+Semua label "chapter" di layar sudah dihapus — navigasi hanya berupa titik progres kecil di kiri atas (♡ + 21 bintang kecil), supaya terasa seperti satu cerita, bukan presentasi.
 
 Sebelum masuk, ada **segel lilin "SINTA"**: tekan & tahan sampai retak (`crack`), pecahannya berhamburan,
 lalu tulisan *terbuka ♡*. Tidak ada kunci jam — bisa dibuka kapan saja. Kalau 14 detik belum berhasil,
@@ -72,7 +77,8 @@ PIN masuk: **312007** (divalidasi di server, session httpOnly cookie).
   drone rendah, "space wind", **denyut jantung lembut tiap 3,4 detik** dan kilau bintang di
   register tinggi supaya tidak pernah terasa sepi. SFX: `sparkle`, `click`, `pop`, `pluck`,
   `swish`, `twinkle`, `rustle`, `chime`, `whoosh`, `wish`, `portal`, `heartbeat`, `fanfare`,
-  `unlock`, `error`, `crack`, `boom`, `cork`, `sparkleBig`, plus `note(step)` — deret nada
+  `unlock`, `error`, `crack`, `boom`, `cork`, `sparkleBig`, `shutter`, `stamp`, `flip`, `match`,
+  plus `note(step)` — deret nada
   pentatonik untuk chapter taman hati, bintang, alasan, dan gelembung.
 - **Musik adaptif + ducking**: tiap chapter punya tingkat "energi" (`setIntensity`) — di atas
   0,45 ada lapisan perkusi halus, jadi scene ramai terasa lebih hidup dan scene surat kembali tenang.

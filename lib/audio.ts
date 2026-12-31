@@ -34,7 +34,11 @@ export type SfxName =
   | 'crack'
   | 'boom'
   | 'cork'
-  | 'sparkleBig';
+  | 'sparkleBig'
+  | 'shutter'
+  | 'stamp'
+  | 'flip'
+  | 'match';
 
 const midiToFreq = (m: number) => 440 * Math.pow(2, (m - 69) / 12);
 
@@ -689,6 +693,25 @@ class UniverseAudio {
           this.tone(f, { type: 'sine', dur: 0.75, level: 0.05, when: t + i * 0.04, reverb: 0.9 })
         );
         this.noiseBurst({ dur: 0.6, level: 0.04, from: 2200, to: 7200, q: 0.8 });
+        break;
+      case 'shutter':
+        // klik rana kamera: dua tick pendek + noise tipis
+        this.noiseBurst({ dur: 0.05, level: 0.09, from: 2400, to: 900, q: 2.2 });
+        this.tone(1180, { type: 'square', dur: 0.045, level: 0.05 });
+        this.tone(720, { type: 'square', dur: 0.05, level: 0.04, when: t + 0.075 });
+        break;
+      case 'stamp':
+        // cap kertas: thud rendah + desis kecil
+        this.tone(96, { type: 'sine', dur: 0.16, level: 0.22, glideTo: 62 });
+        this.tone(240, { type: 'triangle', dur: 0.08, level: 0.07 });
+        this.noiseBurst({ dur: 0.1, level: 0.04, from: 900, to: 300, q: 1.4 });
+        break;
+      case 'flip':
+        this.noiseBurst({ dur: 0.14, level: 0.035, from: 700, to: 2600, q: 1.1 });
+        break;
+      case 'match':
+        this.bell(1318.5, t, 0.11, 1.6);
+        this.tone(1975.5, { type: 'sine', dur: 0.32, level: 0.05, when: t + 0.05, reverb: 0.8 });
         break;
       case 'poof':
         this.noiseBurst({ dur: 0.26, level: 0.05, from: 1800, to: 300, q: 0.6 });

@@ -30,18 +30,39 @@ export function TopBar({
       <div className="flex items-start justify-between gap-2 px-3 pt-3 sm:px-6 sm:pt-4">
         <div className="glass-soft pointer-events-auto flex items-center gap-2 rounded-full px-3 py-1.5">
           <span className="animate-heartpulse text-[11px] leading-none text-blush">♡</span>
-          <div className="flex items-center gap-[3px]">
-            {CHAPTERS.map((c, i) => (
-              <span
-                key={c.id}
-                className="h-[3px] rounded-full transition-all duration-500"
-                style={{
-                  width: i === index ? 12 : 3,
-                  background:
-                    i === index ? 'rgba(255,158,208,0.95)' : i < index ? 'rgba(255,255,255,0.35)' : 'rgba(255,255,255,0.16)'
-                }}
-              />
-            ))}
+          {/* peta bintang kecil: tiap bagian satu titik, yang sudah lewat menyala */}
+          <div className="relative flex items-center gap-[3px]">
+            <span
+              className="pointer-events-none absolute left-0 top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-blush/70 to-lav/60 transition-all duration-700"
+              style={{ width: `${(index / Math.max(1, CHAPTERS.length - 1)) * 100}%` }}
+            />
+            {CHAPTERS.map((c, i) => {
+              const passed = i < index;
+              const current = i === index;
+              return (
+                <span
+                  key={c.id}
+                  className="relative flex items-center justify-center transition-all duration-500"
+                  style={{ width: current ? 13 : 7, height: 10 }}
+                >
+                  <span
+                    className={current ? 'animate-heartpulse' : ''}
+                    style={{
+                      fontSize: current ? 9 : 6,
+                      lineHeight: 1,
+                      color: current
+                        ? 'rgba(255,158,208,1)'
+                        : passed
+                          ? 'rgba(255,255,255,0.55)'
+                          : 'rgba(255,255,255,0.2)',
+                      filter: current ? 'drop-shadow(0 0 5px rgba(255,158,208,0.9))' : 'none'
+                    }}
+                  >
+                    {current ? '✦' : '·'}
+                  </span>
+                </span>
+              );
+            })}
           </div>
         </div>
 

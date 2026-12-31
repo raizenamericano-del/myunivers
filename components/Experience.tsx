@@ -23,6 +23,11 @@ import { OverlayFromRifky } from './scenes/OverlayFromRifky';
 import { OverlayMelody } from './scenes/OverlayMelody';
 import { OverlayStarCatch } from './scenes/OverlayStarCatch';
 import { OverlayBubbles } from './scenes/OverlayBubbles';
+import { OverlayMemory } from './scenes/OverlayMemory';
+import { OverlayGift } from './scenes/OverlayGift';
+import { OverlayKenangan } from './scenes/OverlayKenangan';
+import { OverlaySusun } from './scenes/OverlaySusun';
+import { OverlayCoupon } from './scenes/OverlayCoupon';
 import { OverlayReasons } from './scenes/OverlayReasons';
 import { OverlayFinale } from './scenes/OverlayFinale';
 
@@ -83,6 +88,11 @@ export function Experience() {
       playground: 0.68,
       starcatch: 0.74,
       bubbles: 0.62,
+      memory: 0.66,
+      gift: 0.7,
+      kenangan: 0.32,
+      susun: 0.5,
+      coupon: 0.6,
       portal: 0.58,
       wishes: 0.34,
       birthday: 0.8,
@@ -202,6 +212,10 @@ export function Experience() {
         return <OverlayStarCatch onNext={goNext} />;
       case 'bubbles':
         return <OverlayBubbles onNext={goNext} />;
+      case 'memory':
+        return <OverlayMemory onNext={goNext} />;
+      case 'gift':
+        return <OverlayGift onNext={goNext} />;
       case 'portal':
         return (
           <OverlayPortal
@@ -224,6 +238,12 @@ export function Experience() {
         return <OverlayBirthdayNote onNext={goNext} />;
       case 'rifky':
         return <OverlayFromRifky onNext={goNext} />;
+      case 'kenangan':
+        return <OverlayKenangan onNext={goNext} />;
+      case 'susun':
+        return <OverlaySusun onNext={goNext} />;
+      case 'coupon':
+        return <OverlayCoupon onNext={goNext} />;
       case 'melody':
         return <OverlayMelody onNext={goNext} />;
       case 'reasons':

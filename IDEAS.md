@@ -5,8 +5,11 @@
 > musik adaptif, tangkap bintang, bubble wrap, tiup lilin pakai mikrofon (+ fallback tombol),
 > text scramble, tanda tangan "ditulis tangan", transisi kamera, streak/ducking, dan jejak kursor hati.
 > **Tidak dipakai:** kunci tengah malam (sesuai keputusan: segel bisa dibuka kapan saja).
-> **Belum dikerjakan (opsional, butuh bahan dari kamu):** A4 polaroid foto, A5 kupon cinta,
-> A8 rekap "tahun ini kamu hebat", E2 tilt 3D, E4 peta bintang, E5 kartu share OG.
+> **Round 5 (tambahan):** A4 polaroid → chapter **Kenangan** (ilustrasi chibi, bukan foto),
+> A5 kupon cinta → chapter **Kupon**, B-tambahan **Memori** (kartu pasangan), **Kado**
+> (5 kotak cinta), **Susun** (menyusun kalimat), dan E4 peta bintang di progress bar. Total 21 bagian.
+> **Belum dikerjakan (opsional, butuh bahan dari kamu):** A8 rekap "tahun ini kamu hebat",
+> E2 tilt 3D, E5 kartu share OG, foto asli untuk polaroid.
 _Hasil riset dari situs digital-gift populer (GiftFeels, repo birthday-surprise), referensi Awwwards/Codrops, dan artikel sound-design/game-feel. Disaring supaya cocok dengan stack kita: Next.js 15.5 + R3F/three 0.170 + framer-motion + audio engine prosedural sendiri._
 
 Kolom: **Dampak** = seberapa besar bikin Sinta terkesan · **Usaha** = kira-kira kerjaannya (S = cepat, M = sedang, L = berat)
