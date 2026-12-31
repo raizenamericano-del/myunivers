@@ -39,6 +39,12 @@ Next.js terdeteksi otomatis, tidak perlu ubah Build Command / Output Directory.
 - Sesi berlaku 12 jam (cookie `httpOnly`), jadi besoknya akan diminta PIN lagi.
 - Musik butuh satu klik/tap dulu (kebijakan autoplay browser) — tombol ♪ di kanan atas.
 - Tombol ⚙ di kanan atas untuk lompat antar chapter (10 chapter) saat testing.
+- Chapter 06 **Hati Sinta** adalah mini-game fisika: tarik hati kecil lalu lepaskan ke hati besar
+  di tengah (ada gravitasi + pantulan), 8 tangkapan untuk lanjut. Chapter 10 **Untuk Sinta**
+  berisi kata-kata ulang tahun yang muncul satu per satu + beruang puffy.
+- Semua label "chapter" sudah dihapus; navigasi berupa titik progres di kiri atas. Tombol ⚙
+  tetap ada kalau mau lompat bagian. Musik baru aktif setelah PIN dimasukkan (kebijakan
+  autoplay browser).
 
 ## 4. Catatan teknis
 - Node runtime: Vercel default (18/20/22) — proyek ini minta Node ≥ 20 lewat `engines`.

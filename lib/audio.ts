@@ -21,7 +21,14 @@ export type SfxName =
   | 'error'
   | 'chime'
   | 'pop'
-  | 'unlock';
+  | 'unlock'
+  | 'pluck'
+  | 'swish'
+  | 'twinkle'
+  | 'rustle'
+  | 'bounce'
+  | 'catch'
+  | 'poof';
 
 const midiToFreq = (m: number) => 440 * Math.pow(2, (m - 69) / 12);
 
@@ -49,8 +56,11 @@ class UniverseAudio {
   private chordIndex = 0;
   private nextChordTime = 0;
   private nextBellTime = 0;
+  private nextPulseTime = 0;
+  private nextTwinkleTime = 0;
   private musicOn = false;
 
+  private stirNodes: { gain: GainNode; filter: BiquadFilterNode } | null = null;
   private _volume = 0.7;
   private _muted = false;
 
@@ -179,6 +189,8 @@ class UniverseAudio {
     this.startWind();
     this.nextChordTime = ctx.currentTime + 0.4;
     this.nextBellTime = ctx.currentTime + 2.2;
+    this.nextPulseTime = ctx.currentTime + 1.6;
+    this.nextTwinkleTime = ctx.currentTime + 4.5;
     this.chordIndex = 0;
     this.schedulePad(true);
 
@@ -219,7 +231,31 @@ class UniverseAudio {
     while (this.nextBellTime < horizon) {
       const note = PENTATONIC[Math.floor(Math.random() * PENTATONIC.length)];
       this.bell(midiToFreq(note + 12), this.nextBellTime, 0.1, 1.6 + Math.random() * 1.4);
-      this.nextBellTime += 1.7 + Math.random() * 2.1;
+      this.nextBellTime += 1.4 + Math.random() * 1.8;
+    }
+    // denyut jantung lembut sebagai "lantai" musik supaya tidak terasa sepi
+    while (this.nextPulseTime < horizon) {
+      this.tone(58, {
+        bus: this.musicBus,
+        type: 'sine',
+        dur: 0.75,
+        level: 0.05,
+        when: this.nextPulseTime
+      });
+      this.tone(116, {
+        bus: this.musicBus,
+        type: 'sine',
+        dur: 0.5,
+        level: 0.018,
+        when: this.nextPulseTime + 0.02
+      });
+      this.nextPulseTime += 3.4;
+    }
+    // kilau bintang sesekali di register tinggi
+    while (this.nextTwinkleTime < horizon) {
+      const note = PENTATONIC[Math.floor(Math.random() * PENTATONIC.length)];
+      this.bell(midiToFreq(note + 24), this.nextTwinkleTime, 0.035, 2.2);
+      this.nextTwinkleTime += 3.2 + Math.random() * 3.6;
     }
   }
 
@@ -445,6 +481,49 @@ class UniverseAudio {
     };
   }
 
+  /**
+   * Suara "angin" yang mengikuti gerakan jari di chapter taman hati.
+   * Intensitas 0..1 di-update terus-menerus (tanpa membuat node baru).
+   */
+  stir(intensity: number): void {
+    const ctx = this.build();
+    if (!ctx || !this.musicBus) return;
+    if (!this.stirNodes) {
+      const src = ctx.createBufferSource();
+      src.buffer = this.noiseBuffer;
+      src.loop = true;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.Q.value = 1.1;
+      filter.frequency.value = 900;
+      const gain = ctx.createGain();
+      gain.gain.value = 0;
+      src.connect(filter).connect(gain).connect(this.sfxBus ?? this.musicBus);
+      src.start();
+      this.stirNodes = { gain, filter };
+    }
+    const v = Math.min(1, Math.max(0, intensity));
+    const t = ctx.currentTime;
+    this.stirNodes.gain.gain.setTargetAtTime(v * 0.11, t, 0.06);
+    this.stirNodes.filter.frequency.setTargetAtTime(520 + v * 2600, t, 0.08);
+  }
+
+  /** Nada pentatonik naik — dipakai tombol hati di chapter "Hati Sinta". */
+  note(step = 0, invert = false): void {
+    if (typeof window === 'undefined') return;
+    const ctx = this.build();
+    if (!ctx) return;
+    if (ctx.state === 'suspended') void ctx.resume();
+    const scale = [72, 74, 76, 79, 81, 84, 86, 88, 91, 93, 96, 98];
+    const i = ((step % scale.length) + scale.length) % scale.length;
+    const midi = scale[invert ? scale.length - 1 - i : i];
+    const f = midiToFreq(midi);
+    const t = this.now();
+    this.tone(f, { type: 'sine', dur: 1.05, level: 0.12, reverb: 0.9 });
+    this.tone(f * 2.002, { type: 'triangle', dur: 0.5, level: 0.042, reverb: 0.7 });
+    this.tone(f * 0.5, { type: 'sine', dur: 1.3, level: 0.05, reverb: 0.5 });
+  }
+
   play(name: SfxName): void {
     if (typeof window === 'undefined') return;
     const ctx = this.build();
@@ -496,6 +575,33 @@ class UniverseAudio {
         break;
       case 'chime':
         this.bell(1046.5, t, 0.13, 2.4);
+        break;
+      case 'pluck':
+        this.tone(1318.5, { type: 'triangle', dur: 0.28, level: 0.09, reverb: 0.6 });
+        this.tone(2637, { type: 'sine', dur: 0.16, level: 0.04, reverb: 0.5 });
+        break;
+      case 'swish':
+        this.noiseBurst({ dur: 0.32, level: 0.045, from: 520, to: 2600, q: 0.7 });
+        break;
+      case 'twinkle':
+        this.tone(2093, { type: 'sine', dur: 0.5, level: 0.05, reverb: 0.9 });
+        this.tone(3136, { type: 'sine', dur: 0.4, level: 0.03, when: t + 0.09, reverb: 0.9 });
+        break;
+      case 'bounce':
+        this.tone(300, { type: 'sine', dur: 0.12, level: 0.09, glideTo: 190 });
+        this.tone(150, { type: 'sine', dur: 0.16, level: 0.05 });
+        break;
+      case 'catch':
+        this.bell(1568, t, 0.11, 1.1);
+        this.tone(2093, { type: 'sine', dur: 0.3, level: 0.05, when: t + 0.06, reverb: 0.8 });
+        break;
+      case 'poof':
+        this.noiseBurst({ dur: 0.26, level: 0.05, from: 1800, to: 300, q: 0.6 });
+        this.tone(520, { type: 'sine', dur: 0.2, level: 0.06, glideTo: 240 });
+        break;
+      case 'rustle':
+        this.noiseBurst({ dur: 0.42, level: 0.05, from: 1400, to: 5200, q: 0.5 });
+        this.noiseBurst({ dur: 0.3, level: 0.03, from: 2600, to: 8000, q: 0.4 });
         break;
       case 'error':
         this.tone(196, { type: 'triangle', dur: 0.2, level: 0.1 });

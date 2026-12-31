@@ -24,6 +24,8 @@ type Settings = {
   startMusic: () => void;
   toggleMusic: () => void;
   play: (name: Parameters<ReturnType<typeof getAudio>['play']>[0]) => void;
+  note: (step?: number) => void;
+  stir: (intensity: number) => void;
 };
 
 const Ctx = createContext<Settings | null>(null);
@@ -103,6 +105,9 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
     [audio]
   );
 
+  const note = useCallback((step = 0) => audio.note(step), [audio]);
+  const stir = useCallback((intensity: number) => audio.stir(intensity), [audio]);
+
   const quality = useMemo<Quality>(() => (calm ? { ...baseQuality, reduced: true, bloom: false } : baseQuality), [
     baseQuality,
     calm
@@ -127,9 +132,11 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
       toggleCalm: () => setCalm((c) => !c),
       startMusic,
       toggleMusic,
-      play
+      play,
+      note,
+      stir
     }),
-    [quality, muted, volume, musicStarted, calm, audio, startMusic, toggleMusic, play]
+    [quality, muted, volume, musicStarted, calm, audio, startMusic, toggleMusic, play, note, stir]
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

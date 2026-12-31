@@ -13,16 +13,19 @@ bintang jatuh, kue 20 lilin, dan finale yang menutup seluruh universe.
 
 | # | Chapter | Isi |
 |---|---------|-----|
-| 01 | **A Universe Full of Stars** | Layar midnight purple, bintang muncul satu-satu, nebula, kamera menembus galaksi, tiga kalimat pembuka sinematik. |
-| 02 | **Star Heart Formation** | Ribuan bintang menyusun hati → berdenyut → meledak → morph jadi `SINTA ♡` → `03.01.2007` → `HAPPY 20TH BIRTHDAY!` (particle morphing sungguhan). |
-| 03 | **Constellation of Love** | Langit interaktif: sentuh 19 bintang, garis cahaya membentuk hati + huruf **S**, sparkle mengikuti jari/pointer, pesan penutup saat semua bintang tersentuh. |
-| 04 | **A Letter Written in Light** | 5 beat animasi pesan: floating letters, stars-reveal text, floating hearts, shooting star message, moonlight message. |
-| 05 | **The Heartbeat Galaxy** | Galaksi berbentuk hati yang berdenyut, debu spiral, planet kecil mengorbit, partikel pink keluar dari pusat hati. |
-| 06 | **The Planet of Sinta** | Planet pastel dengan cincin bercahaya, bunga, pohon mini, rumah mungil, bintang mengorbit + chibi duduk di atasnya. Sentuh planet untuk pesan-pesan. |
-| 07 | **3D Heart Portal** | Portal hati dari ribuan partikel, glowing rings, camera zoom, light streak, cinematic transition. |
-| 08 | **Make a Wish** | Bintang jatuh melintas sambil membawa doa; tombol *MAKE A WISH ♡* memicu ledakan hati. |
-| 09 | **The 20th Birthday** | Kue 3D dengan 20 lilin yang menyala satu per satu, chibi muncul dari balik kue, confetti, teks raksasa. |
-| 10 | **Favorite Universe** | Semua elemen kembali: hati raksasa, planet, chibi, bintang; kamera menjauh dan universe menutup dengan tombol **REPLAY OUR LITTLE UNIVERSE**. |
+| 01 | **Prolog** | Layar midnight purple, bintang muncul satu-satu, nebula, kamera menembus galaksi, tiga kalimat pembuka sinematik. |
+| 02 | **Hati** | Ribuan bintang menyusun hati → berdenyut → meledak → morph jadi `SINTA ♡` → `03.01.2007` → `HAPPY 20TH BIRTHDAY!` (particle morphing sungguhan, tulisan selalu menghadap kamera). |
+| 03 | **Konstelasi** | Langit interaktif: sentuh 19 bintang (tiap bintang = satu nada `pluck`), garis cahaya membentuk hati + huruf **S**, sparkle mengikuti jari, fanfare saat semua tersentuh. |
+| 04 | **Surat** | 5 beat animasi pesan: floating letters, stars-reveal text, floating hearts, shooting star, moonlight message (dengan suara kertas `rustle`). |
+| 05 | **Galaksi** | Galaksi berbentuk hati yang berdenyut, debu spiral, planet kecil mengorbit, partikel pink keluar dari pusat hati. |
+| 06 | **Hati Sinta** | **Mini-game fisika**: 6 hati bisa ditarik & dilempar, kena gravitasi, memantul di dinding/lantai (bunyi `bounce`), lalu masuk ke hati besar di tengah → nada pentatonik naik + `catch` + sparkle 3D + combo. Jari yang digeser mengusik partikel hati raksasa dan memicu suara angin (`stir`) yang mengikuti kecepatan gerakan. 8 tangkapan membuka tombol lanjut. |
+| 07 | **Portal** | Portal hati dari ribuan partikel, glowing rings, camera zoom, light streak, cinematic transition. |
+| 08 | **Harapan** | Bintang jatuh melintas sambil membawa doa; tombol *MAKE A WISH ♡* memicu ledakan hati + kilau `twinkle`. |
+| 09 | **Ulang Tahun** | Kue 3D dengan 20 lilin yang menyala satu per satu (`pop` per lilin), chibi muncul dari balik kue, confetti, teks raksasa. |
+| 10 | **Untuk Sinta** | Chapter kata-kata: "Selamat ulang tahun, Sinta." Lima kalimat muncul berurutan (rustle → twinkle → fanfare), hujan hati partikel (HeartRain), beruang puffy pastel yang berganti jadi beruang pesta saat semua kalimat selesai, dan sentuhan di layar menabur hati yang mengapung + nada. |
+| 11 | **Finale** | Semua elemen kembali: hati raksasa, planet, chibi, bintang; kamera menjauh dan universe menutup dengan tombol **REPLAY OUR LITTLE UNIVERSE**. |
+
+Semua label "chapter" di layar sudah dihapus — navigasi hanya berupa titik progres kecil di kiri atas (♡ + 11 titik), supaya terasa seperti satu cerita, bukan presentasi.
 
 PIN masuk: **312007** (divalidasi di server, session httpOnly cookie).
 
@@ -51,9 +54,15 @@ PIN masuk: **312007** (divalidasi di server, session httpOnly cookie).
   HMAC (`exp.sig`), disimpan sebagai cookie `httpOnly` + `sameSite=lax` + `secure` di production.
   Root page membaca cookie di server untuk memilih PIN screen atau experience. Ada rate-limit
   ringan (8 percobaan / menit / IP).
+- **Mini-game fisika** di chapter Hati Sinta: gravitasi, restitusi, pantulan dinding/lantai,
+  deteksi tabrakan dengan zona hati, dan suara yang mengikuti aksi (tarik, lepas, mantul, tertangkap).
 - **Audio engine prosedural**: pad ambient (progresi chord D–Bm–G–A), arpeggio lonceng,
-  drone rendah, "space wind", plus SFX sparkle / heartbeat / shooting star / portal / fanfare.
-  Bisa di-mute, diatur volume-nya, disimpan di `localStorage`, dan otomatis pause saat tab disembunyikan.
+  drone rendah, "space wind", **denyut jantung lembut tiap 3,4 detik** dan kilau bintang di
+  register tinggi supaya tidak pernah terasa sepi. SFX: `sparkle`, `click`, `pop`, `pluck`,
+  `swish`, `twinkle`, `rustle`, `chime`, `whoosh`, `wish`, `portal`, `heartbeat`, `fanfare`,
+  `unlock`, `error`, plus `note(step)` — deret nada pentatonik untuk chapter taman hati.
+  Musik otomatis mulai setelah PIN dimasukkan; bisa di-mute/diatur volume, tersimpan di
+  `localStorage`, dan pause otomatis saat tab disembunyikan.
 - **Mobile-first + performance fallback**: jumlah partikel, DPR, dan bloom menyesuaikan
   perangkat (`lib/quality.ts`). Ada **mode tenang** manual dan dukungan `prefers-reduced-motion`.
   Kalau WebGL gagal, ada `CanvasBoundary` dengan langit bintang CSS sebagai fallback.
@@ -124,12 +133,13 @@ components/
   Experience.tsx        state machine chapter, timeline morph, navigasi, confetti
   scenes/               overlay DOM tiap chapter (prologue, morph, constellation, dst.)
   three/                UniverseCanvas (Canvas + kamera), Starfield, Nebula,
-                        MorphParticles, HeartGalaxy, SintaPlanet, HeartPortal,
-                        BirthdayCake
+                        MorphParticles, HeartGalaxy, HeartPlayground, HeartRain,
+                        SintaPlanet, HeartPortal, BirthdayCake
   ui/                   TopBar, Chibi, Companions, TextReveal, Confetti, CanvasBoundary
 lib/
   particles.ts          generator partikel (hati, spiral, starfield, sampling teks)
-  audio.ts              mesin audio prosedural
+  audio.ts              mesin audio prosedural (musik + 15 SFX + note())
+  playground.ts         jembatan pointer/burst antara overlay DOM & scene 3D
   session.ts            HMAC session cookie + validasi PIN (server)
   quality.ts            deteksi kualitas perangkat & reduced motion
   settings.tsx          context settings (volume, mute, mode tenang)

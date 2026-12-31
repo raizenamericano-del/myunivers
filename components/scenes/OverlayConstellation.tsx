@@ -72,7 +72,9 @@ export function OverlayConstellation({ onNext }: { onNext: () => void }) {
   const [touchedCount, setTouchedCount] = useState(0);
   const [complete, setComplete] = useState(false);
   const completeRef = useRef(false);
-  const { play } = useSettings();
+  const { play, note } = useSettings();
+  const noteRef = useRef(note);
+  noteRef.current = note;
 
   const total = HEART_STARS + S_STARS;
 
@@ -147,14 +149,16 @@ export function OverlayConstellation({ onNext }: { onNext: () => void }) {
               hue: Math.random() > 0.5 ? '#ffd9ef' : '#d9c4ff'
             });
           }
-          play('sparkle');
+          play('pluck');
           const count = starsRef.current.filter((st) => st.touched).length;
+          noteRef.current(count);
           setTouchedCount(count);
           if (count === total && !completeRef.current) {
             completeRef.current = true;
             setTimeout(() => {
               setComplete(true);
               play('chime');
+              setTimeout(() => play('fanfare'), 380);
             }, 520);
           }
         }
@@ -388,7 +392,7 @@ export function OverlayConstellation({ onNext }: { onNext: () => void }) {
       />
 
       <div className="pointer-events-none absolute inset-x-0 top-0 flex flex-col items-center gap-2.5 px-6 pt-[4.6rem] text-center sm:pt-24">
-        <Kicker>chapter 03 · constellation of love</Kicker>
+        <Kicker>konstelasi</Kicker>
         <h2 className="font-display text-[clamp(1.35rem,5vw,2.4rem)] tracking-[0.16em] text-white/90 glow-text">
           {CONSTELLATION.title}
         </h2>

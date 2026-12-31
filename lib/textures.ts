@@ -97,3 +97,46 @@ function hexA(hex: string, alpha: number): string {
   const b = parseInt(full.slice(4, 6), 16);
   return `rgba(${r},${g},${b},${alpha})`;
 }
+
+/** Sprite hati lembut untuk hujan hati (chapter ucapan ulang tahun). */
+export function makeHeartTexture(inner = '#ffffff', outer = '#ff85bd'): THREE.Texture | null {
+  if (typeof document === 'undefined') return null;
+  const size = 128;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+
+  const g = ctx.createRadialGradient(size / 2, size * 0.42, 2, size / 2, size * 0.5, size * 0.5);
+  g.addColorStop(0, hexA(inner, 1));
+  g.addColorStop(0.45, hexA(outer, 0.92));
+  g.addColorStop(1, hexA(outer, 0.55));
+  ctx.fillStyle = g;
+
+  // kurva hati
+  const cx = size / 2;
+  const cy = size * 0.54;
+  const s2 = size * 0.035;
+  ctx.beginPath();
+  for (let i = 0; i <= 64; i++) {
+    const t = (i / 64) * Math.PI * 2;
+    const x = 16 * Math.pow(Math.sin(t), 3);
+    const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+    if (i === 0) ctx.moveTo(cx + x * s2, cy + y * s2);
+    else ctx.lineTo(cx + x * s2, cy + y * s2);
+  }
+  ctx.closePath();
+  ctx.fill();
+
+  // glow tipis di luar hati
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.shadowColor = hexA(outer, 0.9);
+  ctx.shadowBlur = 10;
+  ctx.fill();
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}

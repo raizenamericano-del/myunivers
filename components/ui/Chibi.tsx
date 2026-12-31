@@ -2,14 +2,16 @@
 
 import { motion, useReducedMotion } from 'framer-motion';
 
-export type ChibiPose = 'wave' | 'moon' | 'planet' | 'cake' | 'rocket';
+export type ChibiPose = 'wave' | 'moon' | 'planet' | 'cake' | 'rocket' | 'bear' | 'bearParty';
 
 const SRC: Record<ChibiPose, string> = {
   wave: '/art/chibi-wave.webp',
   moon: '/art/chibi-moon.webp',
   planet: '/art/chibi-planet.webp',
   cake: '/art/chibi-cake.webp',
-  rocket: '/art/chibi-rocket.webp'
+  rocket: '/art/chibi-rocket.webp',
+  bear: '/art/chibi-bear.webp',
+  bearParty: '/art/chibi-bear-party.webp'
 };
 
 const ALT: Record<ChibiPose, string> = {
@@ -17,7 +19,9 @@ const ALT: Record<ChibiPose, string> = {
   moon: 'Chibi astronaut tidur di bulan sabit',
   planet: 'Chibi astronaut duduk di planet pastel',
   cake: 'Chibi astronaut membawa kue ulang tahun',
-  rocket: 'Chibi astronaut terbang dengan roket kecil'
+  rocket: 'Chibi astronaut terbang dengan roket kecil',
+  bear: 'Beruang pastel puffy memeluk hati pink',
+  bearParty: 'Beruang pastel puffy memakai topi pesta sambil membawa kue'
 };
 
 /**

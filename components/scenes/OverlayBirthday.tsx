@@ -30,7 +30,7 @@ export function OverlayBirthday({
   return (
     <div className="absolute inset-0 flex flex-col items-center px-4 pb-24 pt-[4.4rem] sm:pt-24">
       <div className="pointer-events-none flex flex-col items-center gap-2 text-center">
-        <Kicker>chapter 09 · the 20th birthday</Kicker>
+        <Kicker>dua puluh</Kicker>
         {!party && (
           <p className="text-[10px] uppercase tracking-[0.3em] text-white/35">{BIRTHDAY.title}</p>
         )}

@@ -290,3 +290,13 @@ body {
 .calm .shimmer-line {
   animation: none !important;
 }
+
+/* glyph hati untuk taman interaktif */
+.heart-glyph {
+  background: linear-gradient(150deg, #fff 0%, #ffb3d9 40%, #ff7cc0 70%, #c9a7ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 0.5px rgba(255, 255, 255, 0.35);
+  filter: drop-shadow(0 0 6px rgba(255, 140, 200, 0.9));
+}

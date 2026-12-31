@@ -12,7 +12,7 @@ export function OverlayFinale({ onReplay }: { onReplay: () => void }) {
 
   return (
     <div className="absolute inset-0 flex flex-col items-center px-5 pb-24 pt-[4.4rem] sm:pt-24">
-      <Kicker>epilogue · billions of stars, one special person</Kicker>
+      <Kicker>selamanya</Kicker>
 
       <div className="relative flex w-full flex-1 flex-col items-center justify-center text-center">
         {/* scrim lembut supaya tulisan tetap terbaca di atas partikel hati */}

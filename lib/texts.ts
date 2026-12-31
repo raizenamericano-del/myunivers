@@ -34,17 +34,23 @@ export const HEARTBEAT = {
   sub: 'Dengar pelan-pelan. Ini detak semesta kecilmu.'
 };
 
-export const PLANET = {
-  title: 'THE PLANET OF SINTA',
-  welcome: 'Welcome to your own little world, Sinta.',
-  hint: 'Sentuh planetnya ♡',
-  messages: [
-    'Your happiness matters.',
-    'You deserve beautiful days.',
-    'Keep chasing your dreams.',
-    'Never forget how precious you are.'
+export const PLAYGROUND = {
+  welcome: 'Hati kecil, khusus buat kamu.',
+  subtitle: 'Tarik & lemparkan hatinya ke dalam hati besar ♡',
+  hint: 'tarik hatinya, lalu lepaskan ke tengah · geser jari untuk mengusik partikel',
+  counter: 'tertangkap',
+  target: 'dari',
+  cta: 'Lanjut ♡',
+  catchMessages: [
+    'Tertangkap ♡',
+    'Satu lagi untuk kamu.',
+    'Cakeppp!',
+    'Hati kamu aman di sini.',
+    'Selalu tertangkap, selalu kamu.',
+    'Twenty years of lovely.'
   ]
 };
+
 
 export const PORTAL = {
   title: '3D HEART PORTAL',
@@ -74,6 +80,20 @@ export const BIRTHDAY = {
   happy: 'HAPPY 20TH BIRTHDAY, SINTA!',
   sub: '20 years of beautiful existence.',
   hint: 'Tekan tombolnya, lalu tiup lilinnya dalam hati ♡'
+};
+
+export const BIRTHDAY_NOTE = {
+  title: 'Selamat ulang tahun, Sinta.',
+  lines: [
+    'Dua puluh tahun lalu, universe menambah satu bintang paling terang — dan namanya kamu.',
+    'Sejak itu hal-hal kecil jadi punya arti: pagi yang pelan, hujan, lagu yang sama, dan caramu bercerita.',
+    'Semoga tahun ini penuh hal baik: hati yang tenang, mimpi yang pelan-pelan jalan, dan orang-orang yang benar-benar menyayangimu.',
+    'Semoga kamu selalu punya alasan untuk tersenyum, bahkan di hari yang paling biasa.',
+    'Selamat ulang tahun, sayang. Terima kasih sudah ada.'
+  ],
+  sign: 'dengan seluruh galaxi',
+  hint: 'sentuh layar untuk menabur hati ♡',
+  cta: 'Lanjut ♡'
 };
 
 export const FINAL = {

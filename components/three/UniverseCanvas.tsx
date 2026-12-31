@@ -9,6 +9,8 @@ import { Nebula } from './Nebula';
 import { MorphParticles } from './MorphParticles';
 import { HeartGalaxy } from './HeartGalaxy';
 import { SintaPlanet } from './SintaPlanet';
+import { HeartPlayground } from './HeartPlayground';
+import { HeartRain } from './HeartRain';
 import { HeartPortal } from './HeartPortal';
 import { BirthdayCake, CANDLE_TOTAL } from './BirthdayCake';
 import { makeHeartPoints, makeSpiralPoints, sampleTextPoints } from '@/lib/particles';
@@ -26,10 +28,11 @@ const CAM: Record<ChapterId, { pos: [number, number, number]; lookY: number; dri
   constellation: { pos: [0, 0, 10], lookY: 0 },
   letter: { pos: [0, 0.1, 7.2], lookY: 0 },
   heartbeat: { pos: [0, 0.5, 7.6], lookY: 0.1 },
-  planet: { pos: [0, 0.45, 7.0], lookY: 0.12 },
+  playground: { pos: [0, 0.1, 9.2], lookY: 0.02 },
   portal: { pos: [0, 0, 6.4], lookY: 0 },
   wishes: { pos: [0, 0.3, 9.4], lookY: 0 },
   birthday: { pos: [0, 0.95, 5.3], lookY: 0.22 },
+  note: { pos: [0, 0.1, 9.4], lookY: 0, drift: 0.12 },
   finale: { pos: [0, 0.2, 8.6], lookY: 0, drift: 0.22 }
 };
 
@@ -198,10 +201,11 @@ export function UniverseCanvas({
 
   const showMorph = chapter === 'morph';
   const showGalaxy = chapter === 'heartbeat';
-  const showPlanet = chapter === 'planet';
+  const showPlayground = chapter === 'playground';
   const showPortal = chapter === 'portal';
   const showCake = chapter === 'birthday';
   const showFinale = chapter === 'finale';
+  const showNote = chapter === 'note';
   const showLetter = chapter === 'letter';
 
   return (
@@ -227,10 +231,11 @@ export function UniverseCanvas({
       {showLetter ? <LetterScene /> : null}
       {showMorph ? <MorphScene stage={morphStage} explode={morphExplode} /> : null}
       {showGalaxy ? <GalaxyLayer /> : null}
-      {showPlanet ? <SintaPlanet /> : null}
+      {showPlayground ? <HeartPlayground /> : null}
       {showPortal ? <HeartPortal open={portalOpen} /> : null}
       {showCake ? <BirthdayCake lit={Math.min(candlesLit, CANDLE_TOTAL)} /> : null}
       {showFinale ? <FinaleScene /> : null}
+      {showNote ? <HeartRain count={quality.reduced ? 60 : 110} /> : null}
 
       {quality.bloom && !quality.reduced ? (
         <EffectComposer multisampling={0} enableNormalPass={false}>

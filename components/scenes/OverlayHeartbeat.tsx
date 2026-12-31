@@ -18,7 +18,7 @@ export function OverlayHeartbeat({ onNext }: { onNext: () => void }) {
 
   return (
     <div className="absolute inset-0 flex flex-col items-center justify-between px-6 pb-24 pt-24 text-center sm:pt-28">
-      <Kicker>chapter 05 · the heartbeat galaxy</Kicker>
+      <Kicker>denyut</Kicker>
 
       <div className="flex flex-1 items-center justify-center">
         <div className="max-w-xl">

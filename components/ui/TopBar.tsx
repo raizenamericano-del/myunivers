@@ -28,14 +28,21 @@ export function TopBar({
       </div>
 
       <div className="flex items-start justify-between gap-2 px-3 pt-3 sm:px-6 sm:pt-4">
-        <div className="glass-soft pointer-events-auto flex items-center gap-2 rounded-full py-1.5 pl-3 pr-4">
-          <span className="text-blush">♡</span>
-          <span className="text-[10px] uppercase tracking-[0.22em] text-white/70">
-            {CHAPTERS[index]?.nav ?? 'sinta'}
-          </span>
-          <span className="text-[9px] text-white/30">
-            {String(index + 1).padStart(2, '0')}/{CHAPTERS.length}
-          </span>
+        <div className="glass-soft pointer-events-auto flex items-center gap-2 rounded-full px-3 py-1.5">
+          <span className="animate-heartpulse text-[11px] leading-none text-blush">♡</span>
+          <div className="flex items-center gap-[3px]">
+            {CHAPTERS.map((c, i) => (
+              <span
+                key={c.id}
+                className="h-[3px] rounded-full transition-all duration-500"
+                style={{
+                  width: i === index ? 12 : 3,
+                  background:
+                    i === index ? 'rgba(255,158,208,0.95)' : i < index ? 'rgba(255,255,255,0.35)' : 'rgba(255,255,255,0.16)'
+                }}
+              />
+            ))}
+          </div>
         </div>
 
         <div className="flex items-center gap-1.5">

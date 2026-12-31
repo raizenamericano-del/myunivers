@@ -13,10 +13,11 @@ import { OverlayMorph } from './scenes/OverlayMorph';
 import { OverlayConstellation } from './scenes/OverlayConstellation';
 import { OverlayLetter } from './scenes/OverlayLetter';
 import { OverlayHeartbeat } from './scenes/OverlayHeartbeat';
-import { OverlayPlanet } from './scenes/OverlayPlanet';
+import { OverlayPlayground } from './scenes/OverlayPlayground';
 import { OverlayPortal } from './scenes/OverlayPortal';
 import { OverlayWishes } from './scenes/OverlayWishes';
 import { OverlayBirthday } from './scenes/OverlayBirthday';
+import { OverlayBirthdayNote } from './scenes/OverlayBirthdayNote';
 import { OverlayFinale } from './scenes/OverlayFinale';
 
 const UniverseCanvas = dynamic(
@@ -40,11 +41,12 @@ export function Experience() {
 
   const goTo = useCallback(
     (id: ChapterId) => {
+      if (id !== chapter) play('swish');
       setChapter(id);
       setPortalOpen((v) => (id === 'portal' ? 0 : v));
       setCelebrating(id === 'birthday' ? celebrating : false);
     },
-    [celebrating]
+    [celebrating, chapter, play]
   );
 
   const goNext = useCallback(() => {
@@ -132,7 +134,11 @@ export function Experience() {
       i += 1;
       setCandlesLit(i);
       if (i % 4 === 0) play('sparkle');
-      if (i >= 20) window.clearInterval(id);
+      else play('pop');
+      if (i >= 20) {
+        window.clearInterval(id);
+        play('twinkle');
+      }
     }, 120);
     return () => window.clearInterval(id);
   }, [celebrating, play]);
@@ -159,8 +165,8 @@ export function Experience() {
         return <OverlayLetter onNext={goNext} />;
       case 'heartbeat':
         return <OverlayHeartbeat onNext={goNext} />;
-      case 'planet':
-        return <OverlayPlanet onNext={goNext} />;
+      case 'playground':
+        return <OverlayPlayground onNext={goNext} />;
       case 'portal':
         return (
           <OverlayPortal
@@ -172,6 +178,8 @@ export function Experience() {
         return <OverlayWishes onNext={goNext} />;
       case 'birthday':
         return <OverlayBirthday onNext={goNext} onCelebrate={setCelebrating} />;
+      case 'note':
+        return <OverlayBirthdayNote onNext={goNext} />;
       case 'finale':
         return <OverlayFinale onReplay={replay} />;
       default:

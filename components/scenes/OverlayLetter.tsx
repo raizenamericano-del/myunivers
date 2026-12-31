@@ -22,12 +22,15 @@ export function OverlayLetter({ onNext }: { onNext: () => void }) {
   }, [beat, reduce]);
 
   useEffect(() => {
-    if (beat > 0) play('chime');
+    if (beat > 0) {
+      play('rustle');
+      play('chime');
+    }
   }, [beat, play]);
 
   return (
     <div className="absolute inset-0 flex flex-col items-center justify-between px-6 pb-24 pt-24 sm:pt-28">
-      <Kicker>chapter 04 · a letter written in light</Kicker>
+      <Kicker>surat</Kicker>
 
       <div className="relative flex w-full flex-1 items-center justify-center">
         <AnimatePresence mode="wait">

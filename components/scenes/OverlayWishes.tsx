@@ -177,6 +177,7 @@ export function OverlayWishes({ onNext }: { onNext: () => void }) {
           setStage('granted');
           burst(cx, cy);
           play('wish');
+          setTimeout(() => play('twinkle'), 420);
         }
       }
 
@@ -230,7 +231,7 @@ export function OverlayWishes({ onNext }: { onNext: () => void }) {
 
       <div className="pointer-events-none relative z-10 flex h-full flex-col items-center justify-between px-6 pb-24 pt-20 text-center sm:pt-28">
         <div className="flex flex-col items-center gap-2">
-          <Kicker>chapter 08 · make a wish</Kicker>
+          <Kicker>harapan</Kicker>
           <h2 className="font-display text-[clamp(1.4rem,5.4vw,2.3rem)] tracking-[0.18em] text-white/90 glow-text">
             {WISHES.title}
           </h2>

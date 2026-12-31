@@ -102,7 +102,7 @@ export function OverlayPrologue({ onNext }: { onNext: () => void }) {
                   {PROLOGUE.cta}
                 </button>
                 <p className="text-[10px] uppercase tracking-[0.34em] text-white/30">
-                  chapter 01 · a universe full of stars
+                  untuk kamu, satu-satunya ♡
                 </p>
               </motion.div>
             </motion.div>

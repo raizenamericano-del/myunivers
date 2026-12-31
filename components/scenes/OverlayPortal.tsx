@@ -28,7 +28,7 @@ export function OverlayPortal({
   return (
     <div className="absolute inset-0 flex flex-col items-center justify-between px-6 pb-24 pt-24 text-center sm:pt-28">
       <div className="pointer-events-none flex flex-col items-center gap-2">
-        <Kicker>chapter 07 · 3d heart portal</Kicker>
+        <Kicker>portal</Kicker>
         <h2 className="font-display text-[clamp(1.1rem,4.4vw,1.7rem)] tracking-[0.14em] text-white/85 glow-soft">
           {PORTAL.title}
         </h2>
