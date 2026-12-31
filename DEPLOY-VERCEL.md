@@ -38,10 +38,19 @@ Next.js terdeteksi otomatis, tidak perlu ubah Build Command / Output Directory.
 - Buka domain `*.vercel.app` → muncul layar PIN → masukkan `312007`.
 - Sesi berlaku 12 jam (cookie `httpOnly`), jadi besoknya akan diminta PIN lagi.
 - Musik butuh satu klik/tap dulu (kebijakan autoplay browser) — tombol ♪ di kanan atas.
-- Tombol ⚙ di kanan atas untuk lompat antar chapter (10 chapter) saat testing.
+- Tombol ⚙ di kanan atas untuk lompat antar chapter (16 bagian) saat testing.
 - Chapter 06 **Hati Sinta** adalah mini-game fisika: tarik hati kecil lalu lepaskan ke hati besar
   di tengah (ada gravitasi + pantulan), 8 tangkapan untuk lanjut. Chapter 10 **Untuk Sinta**
   berisi kata-kata ulang tahun yang muncul satu per satu + beruang puffy.
+- Total **16 bagian**: segel lilin di depan, lalu Prolog → Hati → Konstelasi → Surat → Galaksi →
+  Hati Sinta → **Bintang** (tangkap bintang) → **Bubble** (bubble wrap) → Portal → Harapan →
+  Twenty (tiup lilin) → Untuk Sinta → Dari Rifky → Ikuti Nadanya → **Alasan** (toples alasan) →
+  Finale (kembang api).
+- **Mikrofon (opsional):** chapter Twenty menawarkan "tiup ke mikrofon". Browser akan minta izin;
+  kalau ditolak atau diblokir (browser in-app Instagram/WhatsApp), tombol **tekan & tahan**
+  tetap bisa dipakai — tidak ada yang mentok.
+- **Kaset suara (opsional):** taruh `public/audio/voice.mp3` sebelum deploy, lalu kaset di
+  chapter Dari Rifky langsung bisa diputar. Tanpa file, kaset menampilkan kalimat manis.
 - Semua label "chapter" sudah dihapus; navigasi berupa titik progres di kiri atas. Tombol ⚙
   tetap ada kalau mau lompat bagian. Musik baru aktif setelah PIN dimasukkan (kebijakan
   autoplay browser).

@@ -1,31 +1,135 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { BIRTHDAY } from '@/lib/texts';
+import { BIRTHDAY, CANDLES } from '@/lib/texts';
 import { Kicker } from '../ui/TextReveal';
 import { Chibi } from '../ui/Chibi';
 import { Bunny, HappyStar, Teddy } from '../ui/Companions';
 import { useSettings } from '@/lib/settings';
 
+type Stage = 'idle' | 'lighting' | 'blow' | 'party';
+
 export function OverlayBirthday({
+  candlesLit,
   onNext,
-  onCelebrate
+  onCelebrate,
+  onBlow
 }: {
+  candlesLit: number;
   onNext: () => void;
   onCelebrate: (v: boolean) => void;
+  onBlow: () => void;
 }) {
-  const [party, setParty] = useState(false);
-  const { play } = useSettings();
+  const [stage, setStage] = useState<Stage>('idle');
+  const [micState, setMicState] = useState<'off' | 'asking' | 'live' | 'denied'>('off');
+  const [blowPower, setBlowPower] = useState(0);
+  const [held, setHeld] = useState(0);
+  const { play, duck } = useSettings();
   const reduce = useReducedMotion();
+  const stream = useRef<MediaStream | null>(null);
+  const raf = useRef<number | null>(null);
+  const holdTimer = useRef<number | null>(null);
+
+  const party = stage === 'party';
+
+  const blowOut = useCallback(() => {
+    setStage('party');
+    setMicState('off');
+    setBlowPower(0);
+    if (raf.current) cancelAnimationFrame(raf.current);
+    if (holdTimer.current) window.clearInterval(holdTimer.current);
+    stream.current?.getTracks().forEach((t) => t.stop());
+    stream.current = null;
+    onBlow();
+    duck(0.35, 1.2);
+    play('breath');
+    window.setTimeout(() => play('fanfare'), 380);
+    window.setTimeout(() => play('sparkle'), 1100);
+  }, [duck, onBlow, play]);
 
   const celebrate = () => {
-    if (party) return;
-    setParty(true);
+    if (stage !== 'idle') return;
+    setStage('lighting');
     onCelebrate(true);
-    play('fanfare');
-    setTimeout(() => play('sparkle'), 700);
+    duck(0.6, 1);
   };
+
+  // begitu 20 lilin menyala, masuk tahap tiup
+  useEffect(() => {
+    if (stage === 'lighting' && candlesLit >= 20) {
+      const id = window.setTimeout(() => setStage('blow'), 700);
+      return () => window.clearTimeout(id);
+    }
+  }, [candlesLit, stage]);
+
+  // dengarkan tiupan lewat mikrofon (kalau diizinkan)
+  const startMic = async () => {
+    if (micState === 'asking' || micState === 'live') return;
+    setMicState('asking');
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream.current = s;
+      const Ctx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      const ctx = new Ctx();
+      const src = ctx.createMediaStreamSource(s);
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = 512;
+      src.connect(analyser);
+      setMicState('live');
+      const data = new Uint8Array(analyser.frequencyBinCount);
+      const loop = () => {
+        analyser.getByteFrequencyData(data);
+        // tiupan = energi rendah-mid yang naik, bukan suara tinggi
+        let sum = 0;
+        for (let i = 2; i < 40; i += 1) sum += data[i];
+        const level = sum / (38 * 255);
+        setBlowPower((p) => Math.max(p * 0.82, Math.min(1, level * 2.6)));
+        if (level > 0.34) {
+          blowOut();
+          return;
+        }
+        raf.current = requestAnimationFrame(loop);
+      };
+      raf.current = requestAnimationFrame(loop);
+    } catch {
+      setMicState('denied');
+    }
+  };
+
+  // fallback: tekan & tahan (selalu ada, biar aman di in-app browser)
+  const holdDown = () => {
+    if (stage !== 'blow' || holdTimer.current) return;
+    holdTimer.current = window.setInterval(() => {
+      setHeld((h) => {
+        const next = h + 0.05;
+        if (next >= 1) {
+          if (holdTimer.current) window.clearInterval(holdTimer.current);
+          holdTimer.current = null;
+          blowOut();
+          return 1;
+        }
+        if (Math.round(next * 20) % 4 === 0) play('breath');
+        return next;
+      });
+    }, 50);
+  };
+  const holdUp = () => {
+    if (holdTimer.current) window.clearInterval(holdTimer.current);
+    holdTimer.current = null;
+    setHeld(0);
+  };
+
+  useEffect(
+    () => () => {
+      if (raf.current) cancelAnimationFrame(raf.current);
+      if (holdTimer.current) window.clearInterval(holdTimer.current);
+      stream.current?.getTracks().forEach((t) => t.stop());
+    },
+    []
+  );
 
   return (
     <div className="absolute inset-0 flex flex-col items-center px-4 pb-24 pt-[4.4rem] sm:pt-24">
@@ -33,6 +137,15 @@ export function OverlayBirthday({
         <Kicker>dua puluh</Kicker>
         {!party && (
           <p className="text-[10px] uppercase tracking-[0.3em] text-white/35">{BIRTHDAY.title}</p>
+        )}
+        {stage === 'blow' && (
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="text-[10px] uppercase tracking-[0.3em] text-blush/80"
+          >
+            {micState === 'live' ? CANDLES.blowMicAsking : CANDLES.blowTitle}
+          </motion.p>
         )}
       </div>
 
@@ -85,19 +198,57 @@ export function OverlayBirthday({
       </div>
 
       <div className="pointer-events-auto relative z-30 mt-2 flex flex-col items-center gap-2.5">
-        {!party ? (
+        {stage === 'idle' ? (
           <>
             <button
               type="button"
               onClick={celebrate}
               className="btn-glow rounded-full bg-gradient-to-r from-rose via-[#e58ad2] to-lav px-7 py-3 text-[11.5px] font-bold uppercase tracking-[0.22em] text-[#2a0f28]"
             >
-              {BIRTHDAY.ready}
+              {CANDLES.prep}
             </button>
             <p className="max-w-[24ch] text-center text-[9.5px] uppercase leading-relaxed tracking-[0.22em] text-white/35">
-              {BIRTHDAY.hint}
+              {CANDLES.prepHint}
             </p>
           </>
+        ) : stage === 'lighting' ? (
+          <p className="max-w-[24ch] text-center text-[9.5px] uppercase leading-relaxed tracking-[0.22em] text-white/35">
+            {BIRTHDAY.hint}
+          </p>
+        ) : stage === 'blow' ? (
+          <div className="flex flex-col items-center gap-2.5">
+            {micState !== 'live' && (
+              <button
+                type="button"
+                onClick={startMic}
+                className="btn-glow rounded-full bg-gradient-to-r from-rose/90 to-lav/90 px-6 py-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#2a0f28]"
+              >
+                {CANDLES.blowMic}
+              </button>
+            )}
+            <button
+              type="button"
+              onPointerDown={holdDown}
+              onPointerUp={holdUp}
+              onPointerLeave={holdUp}
+              onPointerCancel={holdUp}
+              className="relative touch-none overflow-hidden rounded-full border border-blush/40 bg-white/[0.06] px-6 py-2.5 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-white/85 backdrop-blur"
+            >
+              <span
+                className="absolute inset-y-0 left-0 bg-gradient-to-r from-rose/45 to-lav/45 transition-[width] duration-100"
+                style={{ width: `${Math.round(held * 100)}%` }}
+              />
+              <span className="relative">{micState === 'denied' ? CANDLES.micDenied : CANDLES.blowHold}</span>
+            </button>
+            {micState === 'live' && (
+              <div className="h-1 w-32 overflow-hidden rounded-full bg-white/10">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-blush to-lav transition-[width] duration-100"
+                  style={{ width: `${Math.round(blowPower * 100)}%` }}
+                />
+              </div>
+            )}
+          </div>
         ) : (
           <motion.button
             type="button"

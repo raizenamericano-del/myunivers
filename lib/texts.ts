@@ -96,6 +96,100 @@ export const BIRTHDAY_NOTE = {
   cta: 'Lanjut ♡'
 };
 
+export const MELODY = {
+  title: 'Ikuti nadanya, yuk.',
+  subtitle: 'Empat hati ini menyala bergantian. Tiru urutannya — tiap ronde nambah satu nada.',
+  hint: 'perhatikan dulu…',
+  yourTurn: 'sekarang giliran kamu ♡',
+  wrong: 'Hampir! Kita ulang pelan-pelan ya.',
+  cta: 'Lanjut ♡',
+  round: 'ronde',
+  subtitleShort: 'dengar · tiru · ulangi'
+};
+
+export const FROM_RIFKY = {
+  title: 'Untuk Sinta, dari Rifky',
+  paragraphs: [
+    'Selamat ulang tahun, Sinta. Dua puluh tahun kamu sampai di hari ini, dan aku bersyukur banget masih bisa ikut ngucapin.',
+    'Maaf ya kalau yang bisa aku kasih cuma ini — bukan kado mahal, bukan pesta. Cuma universe kecil yang aku bikin pelan-pelan, biar kamu tahu ada orang yang mikirin kamu sampai segitunya :)',
+    'Semoga tahun ini kamu dikelilingi orang yang benar-benar sayang, dimudahkan semua urusannya, dan sering ketawa sampai lupa waktu.',
+    'Kalau nanti ada hari yang berat, inget ya: kamu pernah jadi alasan seseorang senang — salah satunya aku.',
+    'Selamat ulang tahun sekali lagi, Sinta. Semoga semua doa baikmu balik ke kamu dua kali lipat.'
+  ],
+  ps: 'p.s. maaf cuma bisa ngasih ini :)',
+  sign: 'Rifky',
+  hint: 'sentuh di mana saja untuk mempercepat',
+  cta: 'Lanjut ♡'
+};
+
+export const REASONS = {
+  title: 'Toples alasan',
+  subtitle: 'Satu bintang, satu alasan kenapa kamu disayang.',
+  hint: 'ketuk bintangnya satu-satu ♡',
+  cta: 'Lanjut ♡',
+  done: 'Dua belas bintang. Dua belas alasan. Masih kurang banyak, tapi ini dulu ya.',
+  items: [
+    'Caramu ketawa — yang bikin suasana langsung ikut terang.',
+    'Kamu sabar, bahkan ke orang yang belum tentu sabar ke kamu.',
+    'Kamu inget hal-hal kecil yang orang lain lupa.',
+    'Kamu tetap jalan walau harinya nggak selalu ramah.',
+    'Cara kamu cerita — aku bisa dengerin berjam-jam.',
+    'Kamu jujur, dan itu langka.',
+    'Kamu bikin hal biasa jadi terasa penting.',
+    'Kamu nggak pernah pelit buat orang yang kamu sayang.',
+    'Kamu kuat tanpa harus pamer kuat.',
+    'Kamu manis tanpa sadar kalau kamu manis.',
+    'Kamu bikin orang lain merasa cukup, apa adanya.',
+    'Karena kamu, ya kamu. Nggak ada alasan lain.'
+  ]
+};
+
+export const STARCATCH = {
+  title: 'Tangkap bintangnya',
+  subtitle: 'Geser keranjang hati ke kiri-kanan, tangkap bintang yang jatuh ♡',
+  hint: 'geser jari di layar',
+  counter: 'bintang',
+  missed: 'lewat',
+  cta: 'Lanjut ♡',
+  messages: [
+    'Dapat satu ✦',
+    'Tangkapan bagus!',
+    'Bintangnya milik kamu.',
+    'Lagi, lagi ♡',
+    'Kamu cepat sekali.',
+    'Satu lagi…'
+  ]
+};
+
+export const BUBBLES = {
+  title: 'Bubble wrap',
+  subtitle: '42 gelembung, nol gunanya, tapi susah berhenti. Tiap gelembung punya nadanya sendiri ♡',
+  hint: 'pencet semuanya',
+  counter: 'gelembung',
+  cta: 'Lanjut ♡'
+};
+
+export const CANDLES = {
+  prep: 'Nyalakan lilinnya',
+  prepHint: 'dua puluh lilin, satu per satu ♡',
+  blowTitle: 'Sekarang tiup lilinnya',
+  blowMic: 'tiup ke mikrofon',
+  blowMicAsking: 'mendengarkan… tiup pelan-pelan',
+  blowHold: 'atau tekan & tahan di sini',
+  blowDone: 'lilinnya mati ♡',
+  micDenied: 'mikrofonnya nggak bisa dipakai — tekan & tahan saja ♡'
+};
+
+export const VOICE = {
+  title: 'kaset suara',
+  label: 'Voice note',
+  caption: 'kalau males baca, ini versi suaranya ♡',
+  missing: 'kasetnya masih kosong — tapi suratnya sudah kebaca semua kok ♡',
+  play: 'putar',
+  pause: 'jeda',
+  hint: 'tekan play untuk dengar'
+};
+
 export const FINAL = {
   heartText: 'YOU ARE MY FAVORITE UNIVERSE.',
   lines: ['Happy Birthday, Sinta.', 'Thank you for existing.', 'Keep shining, little star. ♡'],

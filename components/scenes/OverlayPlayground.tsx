@@ -32,7 +32,7 @@ const TARGET_HITS = 8;
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 
 export function OverlayPlayground({ onNext }: { onNext: () => void }) {
-  const { play, note, stir } = useSettings();
+  const { play, note, stir, duck } = useSettings();
   const [score, setScore] = useState(0);
   const [combo, setCombo] = useState(0);
   const [toast, setToast] = useState<string | null>(null);
@@ -149,7 +149,9 @@ export function OverlayPlayground({ onNext }: { onNext: () => void }) {
               const next = s + 1;
               if (next >= TARGET_HITS && !warned.current) {
                 warned.current = true;
+                duck(0.4, 1.3);
                 play('fanfare');
+                later(() => play('sparkleBig'), 620);
               }
               return next;
             });

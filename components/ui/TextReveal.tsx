@@ -1,7 +1,8 @@
 'use client';
 
 import { motion, useReducedMotion } from 'framer-motion';
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
+import { useSettings } from '@/lib/settings';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -12,7 +13,8 @@ export function WordsReveal({
   delay = 0,
   stagger = 0.09,
   once = true,
-  y = 18
+  y = 18,
+  sound = true
 }: {
   text: string;
   className?: string;
@@ -20,9 +22,24 @@ export function WordsReveal({
   stagger?: number;
   once?: boolean;
   y?: number;
+  /** bunyi ketukan pena mengikuti kata yang muncul */
+  sound?: boolean;
 }) {
   const reduce = useReducedMotion();
   const words = useMemo(() => text.split(' '), [text]);
+  const { typeTick } = useSettings();
+
+  useEffect(() => {
+    if (reduce || !sound) return;
+    const timers: number[] = [];
+    words.slice(0, 48).forEach((w, i) => {
+      if (!/[a-zA-Z0-9]/.test(w)) return;
+      timers.push(
+        window.setTimeout(() => typeTick(i), Math.max(0, delay + i * stagger) * 1000)
+      );
+    });
+    return () => timers.forEach((t) => window.clearTimeout(t));
+  }, [words, delay, stagger, reduce, typeTick, sound]);
 
   if (reduce) return <p className={className}>{text}</p>;
 
@@ -50,15 +67,31 @@ export function LetterByLetter({
   className = '',
   delay = 0,
   stagger = 0.045,
-  glow = true
+  glow = true,
+  sound = true
 }: {
   text: string;
   className?: string;
   delay?: number;
   stagger?: number;
   glow?: boolean;
+  sound?: boolean;
 }) {
   const reduce = useReducedMotion();
+  const { typeTick } = useSettings();
+
+  useEffect(() => {
+    if (reduce || !sound) return;
+    const timers: number[] = [];
+    text.split('').slice(0, 120).forEach((ch, i) => {
+      if (!/[a-zA-Z0-9]/.test(ch) || i % 2 !== 0) return;
+      timers.push(
+        window.setTimeout(() => typeTick(i / 2), Math.max(0, delay + i * stagger) * 1000)
+      );
+    });
+    return () => timers.forEach((t) => window.clearTimeout(t));
+  }, [text, delay, stagger, reduce, typeTick, sound]);
+
   if (reduce) return <p className={className}>{text}</p>;
   return (
     <p className={className} aria-label={text}>

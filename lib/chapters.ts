@@ -5,10 +5,15 @@ export type ChapterId =
   | 'letter'
   | 'heartbeat'
   | 'playground'
+  | 'starcatch'
+  | 'bubbles'
   | 'portal'
   | 'wishes'
   | 'birthday'
   | 'note'
+  | 'rifky'
+  | 'melody'
+  | 'reasons'
   | 'finale';
 
 export type Chapter = {
@@ -26,10 +31,15 @@ export const CHAPTERS: Chapter[] = [
   { id: 'letter', label: 'Surat', nav: 'Surat', three: true },
   { id: 'heartbeat', label: 'Galaksi', nav: 'Galaksi', three: true },
   { id: 'playground', label: 'Hati Sinta', nav: 'Hati Sinta', three: true },
+  { id: 'starcatch', label: 'Bintang', nav: 'Bintang', three: true },
+  { id: 'bubbles', label: 'Bubble', nav: 'Bubble', three: true },
   { id: 'portal', label: 'Portal', nav: 'Portal', three: true },
   { id: 'wishes', label: 'Harapan', nav: 'Harapan', three: false },
   { id: 'birthday', label: 'Twenty', nav: 'Ulang Tahun', three: true },
   { id: 'note', label: 'Untuk Sinta', nav: 'Untuk Sinta', three: true },
+  { id: 'rifky', label: 'Dari Rifky', nav: 'Rifky', three: true },
+  { id: 'melody', label: 'Ikuti Nadanya', nav: 'Nada', three: false },
+  { id: 'reasons', label: 'Alasan', nav: 'Alasan', three: true },
   { id: 'finale', label: 'Selamanya', nav: 'Finale', three: true }
 ];
 

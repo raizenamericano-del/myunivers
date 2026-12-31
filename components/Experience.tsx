@@ -2,12 +2,13 @@
 
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { CHAPTERS, type ChapterId } from '@/lib/chapters';
 import { useSettings } from '@/lib/settings';
 import { TopBar } from './ui/TopBar';
 import { Confetti } from './ui/Confetti';
 import { CanvasBoundary } from './ui/CanvasBoundary';
+import { HeartCursor } from './ui/HeartCursor';
 import { OverlayPrologue } from './scenes/OverlayPrologue';
 import { OverlayMorph } from './scenes/OverlayMorph';
 import { OverlayConstellation } from './scenes/OverlayConstellation';
@@ -18,6 +19,11 @@ import { OverlayPortal } from './scenes/OverlayPortal';
 import { OverlayWishes } from './scenes/OverlayWishes';
 import { OverlayBirthday } from './scenes/OverlayBirthday';
 import { OverlayBirthdayNote } from './scenes/OverlayBirthdayNote';
+import { OverlayFromRifky } from './scenes/OverlayFromRifky';
+import { OverlayMelody } from './scenes/OverlayMelody';
+import { OverlayStarCatch } from './scenes/OverlayStarCatch';
+import { OverlayBubbles } from './scenes/OverlayBubbles';
+import { OverlayReasons } from './scenes/OverlayReasons';
 import { OverlayFinale } from './scenes/OverlayFinale';
 
 const UniverseCanvas = dynamic(
@@ -34,7 +40,8 @@ export function Experience() {
   const [celebrating, setCelebrating] = useState(false);
   const [candlesLit, setCandlesLit] = useState(0);
   const [booted, setBooted] = useState(false);
-  const { play, quality } = useSettings();
+  const [candleBlown, setCandleBlown] = useState(false);
+  const { play, quality, setIntensity } = useSettings();
   const touchStart = useRef<{ x: number; y: number; onCanvas: boolean } | null>(null);
 
   const index = CHAPTERS.findIndex((c) => c.id === chapter);
@@ -65,6 +72,29 @@ export function Experience() {
     }
   }, [chapter, index, play]);
 
+  // musik adaptif: tiap chapter punya "energi" sendiri
+  useEffect(() => {
+    const map: Record<ChapterId, number> = {
+      prologue: 0.3,
+      morph: 0.5,
+      constellation: 0.34,
+      letter: 0.24,
+      heartbeat: 0.55,
+      playground: 0.68,
+      starcatch: 0.74,
+      bubbles: 0.62,
+      portal: 0.58,
+      wishes: 0.34,
+      birthday: 0.8,
+      note: 0.28,
+      rifky: 0.24,
+      melody: 0.57,
+      reasons: 0.42,
+      finale: 0.86
+    };
+    setIntensity(map[chapter] ?? 0.35);
+  }, [chapter, setIntensity]);
+
   const replay = useCallback(() => {
     setMorphStage(0);
     setMorphExplode(0);
@@ -72,6 +102,7 @@ export function Experience() {
     setPortalOpen(0);
     setCelebrating(false);
     setCandlesLit(0);
+    setCandleBlown(false);
     setChapter('prologue');
   }, []);
 
@@ -167,6 +198,10 @@ export function Experience() {
         return <OverlayHeartbeat onNext={goNext} />;
       case 'playground':
         return <OverlayPlayground onNext={goNext} />;
+      case 'starcatch':
+        return <OverlayStarCatch onNext={goNext} />;
+      case 'bubbles':
+        return <OverlayBubbles onNext={goNext} />;
       case 'portal':
         return (
           <OverlayPortal
@@ -177,15 +212,28 @@ export function Experience() {
       case 'wishes':
         return <OverlayWishes onNext={goNext} />;
       case 'birthday':
-        return <OverlayBirthday onNext={goNext} onCelebrate={setCelebrating} />;
+        return (
+          <OverlayBirthday
+            candlesLit={candlesLit}
+            onNext={goNext}
+            onCelebrate={setCelebrating}
+            onBlow={() => setCandleBlown(true)}
+          />
+        );
       case 'note':
         return <OverlayBirthdayNote onNext={goNext} />;
+      case 'rifky':
+        return <OverlayFromRifky onNext={goNext} />;
+      case 'melody':
+        return <OverlayMelody onNext={goNext} />;
+      case 'reasons':
+        return <OverlayReasons onNext={goNext} />;
       case 'finale':
         return <OverlayFinale onReplay={replay} />;
       default:
         return null;
     }
-  }, [chapter, goNext, morphDone, morphStage, replay]);
+  }, [candlesLit, chapter, goNext, morphDone, morphStage, replay]);
 
   return (
     <main
@@ -227,20 +275,20 @@ export function Experience() {
         }}
       />
 
+      <HeartCursor />
+
       <TopBar chapter={chapter} onSelect={goTo} />
 
-      <AnimatePresence mode="wait">
-        <motion.section
-          key={chapter}
-          className="absolute inset-0 z-20"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-        >
-          {overlay}
-        </motion.section>
-      </AnimatePresence>
+      {/* fade-in per chapter (tanpa exit yang bisa "nyangkut" di HP lambat) */}
+      <motion.section
+        key={chapter}
+        className="absolute inset-0 z-20"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      >
+        {overlay}
+      </motion.section>
 
       {/* navigasi bawah */}
       <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex items-end justify-between px-3 pb-3 sm:px-6 sm:pb-5">
@@ -269,7 +317,10 @@ export function Experience() {
         </button>
       </div>
 
-      <Confetti active={chapter === 'birthday' && celebrating} intensity={quality.reduced ? 0.6 : 1} />
+      <Confetti
+        active={chapter === 'birthday' && candleBlown}
+        intensity={quality.reduced ? 0.6 : 1}
+      />
 
       {!booted && (
         <div

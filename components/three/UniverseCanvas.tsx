@@ -33,15 +33,26 @@ const CAM: Record<ChapterId, { pos: [number, number, number]; lookY: number; dri
   wishes: { pos: [0, 0.3, 9.4], lookY: 0 },
   birthday: { pos: [0, 0.95, 5.3], lookY: 0.22 },
   note: { pos: [0, 0.1, 9.4], lookY: 0, drift: 0.12 },
+  rifky: { pos: [0, 0.1, 9.6], lookY: 0, drift: 0.1 },
+  melody: { pos: [0, 0, 9.2], lookY: 0 },
+  starcatch: { pos: [0, 0.2, 9.6], lookY: 0 },
+  bubbles: { pos: [0, 0.1, 9.2], lookY: 0 },
+  reasons: { pos: [0, 0.25, 9.4], lookY: 0, drift: 0.08 },
   finale: { pos: [0, 0.2, 8.6], lookY: 0, drift: 0.22 }
 };
 
 function CameraRig({ chapter, portalOpen }: { chapter: ChapterId; portalOpen: number }) {
   const { camera } = useThree();
+  const kick = useRef(0);
   const { quality } = useSettings();
   const pointer = useRef({ x: 0, y: 0 });
   const desired = useRef(new THREE.Vector3(...CAM[chapter].pos));
   const look = useRef(0);
+
+  // transisi kamera sinematik: sedikit dolly-out lalu settle tiap ganti chapter
+  useEffect(() => {
+    kick.current = quality.reduced ? 0.4 : 1;
+  }, [chapter, quality.reduced]);
 
   useEffect(() => {
     if (quality.reduced) return;
@@ -71,6 +82,17 @@ function CameraRig({ chapter, portalOpen }: { chapter: ChapterId; portalOpen: nu
 
     const k = 1 - Math.exp(-delta * 2.1);
     camera.position.lerp(target, k);
+
+    // punch halus: kamera mundur dikit terus balik (fov), biar terasa pindah scene
+    kick.current *= Math.exp(-delta * 2.4);
+    const persp = camera as THREE.PerspectiveCamera;
+    if (persp.isPerspectiveCamera) {
+      const wantFov = 52 + kick.current * 5;
+      if (Math.abs(persp.fov - wantFov) > 0.01) {
+        persp.fov += (wantFov - persp.fov) * Math.min(1, delta * 6);
+        persp.updateProjectionMatrix();
+      }
+    }
 
     look.current += (cfg.lookY - look.current) * k;
     camera.lookAt(0, look.current, 0);
@@ -206,6 +228,7 @@ export function UniverseCanvas({
   const showCake = chapter === 'birthday';
   const showFinale = chapter === 'finale';
   const showNote = chapter === 'note';
+  const showRifky = chapter === 'rifky';
   const showLetter = chapter === 'letter';
 
   return (
@@ -236,6 +259,8 @@ export function UniverseCanvas({
       {showCake ? <BirthdayCake lit={Math.min(candlesLit, CANDLE_TOTAL)} /> : null}
       {showFinale ? <FinaleScene /> : null}
       {showNote ? <HeartRain count={quality.reduced ? 60 : 110} /> : null}
+      {showRifky ? <HeartRain count={quality.reduced ? 40 : 70} /> : null}
+      {chapter === 'reasons' ? <HeartRain count={quality.reduced ? 30 : 55} /> : null}
 
       {quality.bloom && !quality.reduced ? (
         <EffectComposer multisampling={0} enableNormalPass={false}>

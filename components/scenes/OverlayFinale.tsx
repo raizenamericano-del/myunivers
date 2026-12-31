@@ -5,13 +5,19 @@ import { FINAL } from '@/lib/texts';
 import { Kicker } from '../ui/TextReveal';
 import { Chibi } from '../ui/Chibi';
 import { useSettings } from '@/lib/settings';
+import { Fireworks } from '../ui/Fireworks';
 
 export function OverlayFinale({ onReplay }: { onReplay: () => void }) {
   const reduce = useReducedMotion();
-  const { play } = useSettings();
+  const { play, quality } = useSettings();
 
   return (
     <div className="absolute inset-0 flex flex-col items-center px-5 pb-24 pt-[4.4rem] sm:pt-24">
+      {/* kembang api finale — bisa diketuk untuk meluncurkan sendiri */}
+      <div className="pointer-events-none absolute inset-0 z-0 opacity-90">
+        <Fireworks active intensity={quality.reduced ? 0.5 : 1} />
+      </div>
+
       <Kicker>selamanya</Kicker>
 
       <div className="relative flex w-full flex-1 flex-col items-center justify-center text-center">

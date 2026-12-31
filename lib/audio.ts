@@ -28,7 +28,13 @@ export type SfxName =
   | 'rustle'
   | 'bounce'
   | 'catch'
-  | 'poof';
+  | 'poof'
+  | 'ink'
+  | 'breath'
+  | 'crack'
+  | 'boom'
+  | 'cork'
+  | 'sparkleBig';
 
 const midiToFreq = (m: number) => 440 * Math.pow(2, (m - 69) / 12);
 
@@ -47,6 +53,9 @@ class UniverseAudio {
   private ctx: AudioContext | null = null;
   private master: GainNode | null = null;
   private musicBus: GainNode | null = null;
+  private duckGain: GainNode | null = null;
+  private intensity = 0.35;
+  private nextBeatTime = 0;
   private sfxBus: GainNode | null = null;
   private reverb: ConvolverNode | null = null;
   private reverbSend: GainNode | null = null;
@@ -95,9 +104,15 @@ class UniverseAudio {
     master.connect(ctx.destination);
     this.master = master;
 
+    // ducking: musik menyingkir sebentar saat ada bunyi besar
+    const duckGain = ctx.createGain();
+    duckGain.gain.value = 1;
+    duckGain.connect(master);
+    this.duckGain = duckGain;
+
     const musicBus = ctx.createGain();
     musicBus.gain.value = 0.0001;
-    musicBus.connect(master);
+    musicBus.connect(duckGain);
     this.musicBus = musicBus;
 
     const sfxBus = ctx.createGain();
@@ -250,6 +265,23 @@ class UniverseAudio {
         when: this.nextPulseTime + 0.02
       });
       this.nextPulseTime += 3.4;
+    }
+    // lapisan perkusi lembut saat suasana sedang "ramai" (minigame)
+    if (this.intensity > 0.45 && this.musicBus) {
+      const step = 0.62;
+      if (this.nextBeatTime < ctx.currentTime) this.nextBeatTime = ctx.currentTime + 0.1;
+      while (this.nextBeatTime < horizon) {
+        const lvl = (this.intensity - 0.45) * 0.16;
+        this.tone(96, { bus: this.musicBus, type: 'sine', dur: 0.16, level: lvl, when: this.nextBeatTime });
+        this.tone(420, {
+          bus: this.musicBus,
+          type: 'triangle',
+          dur: 0.06,
+          level: lvl * 0.35,
+          when: this.nextBeatTime + step * 0.5
+        });
+        this.nextBeatTime += step;
+      }
     }
     // kilau bintang sesekali di register tinggi
     while (this.nextTwinkleTime < horizon) {
@@ -508,6 +540,36 @@ class UniverseAudio {
     this.stirNodes.filter.frequency.setTargetAtTime(520 + v * 2600, t, 0.08);
   }
 
+  /** Turunkan musik sebentar supaya bunyi besar terasa "nendang". */
+  duck(amount = 0.5, seconds = 0.9): void {
+    const ctx = this.ctx;
+    if (!ctx || !this.duckGain) return;
+    const g = this.duckGain.gain;
+    const t = ctx.currentTime;
+    g.cancelScheduledValues(t);
+    g.setValueAtTime(Math.max(0.05, g.value), t);
+    g.linearRampToValueAtTime(Math.max(0.08, 1 - amount), t + 0.08);
+    g.linearRampToValueAtTime(1, t + Math.max(0.3, seconds));
+  }
+
+  /** 0..1 — seberapa "ramai" musiknya (minigame = ramai, surat = tenang). */
+  setIntensity(v: number): void {
+    this.intensity = Math.min(1, Math.max(0, v));
+  }
+
+  /** Ketukan pena/teks — dipakai saat teks muncul huruf demi huruf. */
+  type(step = 0): void {
+    if (typeof window === 'undefined') return;
+    const ctx = this.build();
+    if (!ctx) return;
+    if (ctx.state === 'suspended') void ctx.resume();
+    const t = this.now();
+    const base = 760 + ((step % 7) * 46) + Math.random() * 26;
+    this.tone(base, { type: 'sine', dur: 0.075, level: 0.035, reverb: 0.25 });
+    this.noiseBurst({ dur: 0.05, level: 0.016, from: 2400, to: 5400, q: 2.2 });
+    void t;
+  }
+
   /** Nada pentatonik naik — dipakai tombol hati di chapter "Hati Sinta". */
   note(step = 0, invert = false): void {
     if (typeof window === 'undefined') return;
@@ -594,6 +656,39 @@ class UniverseAudio {
       case 'catch':
         this.bell(1568, t, 0.11, 1.1);
         this.tone(2093, { type: 'sine', dur: 0.3, level: 0.05, when: t + 0.06, reverb: 0.8 });
+        break;
+      case 'ink':
+        this.tone(520, { type: 'sine', dur: 0.9, level: 0.06, glideTo: 220, reverb: 0.8 });
+        this.noiseBurst({ dur: 0.5, level: 0.03, from: 900, to: 2200, q: 0.8 });
+        break;
+      case 'breath':
+        this.noiseBurst({ dur: 1.4, level: 0.028, from: 320, to: 1400, q: 0.6 });
+        break;
+      case 'crack':
+        this.noiseBurst({ dur: 0.28, level: 0.075, from: 2600, to: 700, q: 1.4 });
+        this.tone(180, { type: 'triangle', dur: 0.22, level: 0.1, glideTo: 90 });
+        [1568, 2093, 2637, 3136, 4186].forEach((f, i) =>
+          this.tone(f, { type: 'sine', dur: 0.7, level: 0.035, when: t + 0.04 + i * 0.045, reverb: 0.9 })
+        );
+        this.duck(0.45, 1.1);
+        break;
+      case 'boom':
+        this.tone(72, { type: 'sine', dur: 0.85, level: 0.2, glideTo: 40 });
+        this.noiseBurst({ dur: 0.7, level: 0.09, from: 900, to: 160, q: 0.7 });
+        [1046.5, 1318.5, 1568, 2093].forEach((f, i) =>
+          this.tone(f, { type: 'triangle', dur: 0.7, level: 0.03, when: t + 0.03 + i * 0.03, reverb: 0.8 })
+        );
+        this.duck(0.35, 0.7);
+        break;
+      case 'cork':
+        this.tone(660, { type: 'sine', dur: 0.1, level: 0.1, glideTo: 320 });
+        this.noiseBurst({ dur: 0.12, level: 0.05, from: 1800, to: 600, q: 1.6 });
+        break;
+      case 'sparkleBig':
+        [1318.5, 1568, 2093, 2637, 3136, 4186].forEach((f, i) =>
+          this.tone(f, { type: 'sine', dur: 0.75, level: 0.05, when: t + i * 0.04, reverb: 0.9 })
+        );
+        this.noiseBurst({ dur: 0.6, level: 0.04, from: 2200, to: 7200, q: 0.8 });
         break;
       case 'poof':
         this.noiseBurst({ dur: 0.26, level: 0.05, from: 1800, to: 300, q: 0.6 });
